@@ -197,6 +197,10 @@ nav a.btn{margin-left:8px;color:#fff;background:var(--blue)}
 .mem h3{font-size:20px}
 .mem .role{color:var(--acc);font-weight:600;margin:6px 0 12px;font-size:15px}
 .mem p{margin:0;color:#bcd3e8;font-size:15px}
+.ph.join{background:none;border:3px dashed #ffffff66;padding:6px}
+.ph .you{width:100%;height:100%;border-radius:50%;background:#0f4d80;color:#bcd3e8;display:grid;place-items:center;position:relative}
+.ph .you span{position:absolute;right:6%;bottom:6%;width:42px;height:42px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font:800 26px/1 "Plus Jakarta Sans",sans-serif;border:4px solid var(--blue2)}
+.mem .join-btn{margin-top:18px;min-height:44px;font-size:14px}
 @media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.mgrid{gap:12px}.mem{padding:20px 12px}.ph{width:116px;height:116px;margin-bottom:14px}.mem h3{font-size:16px}.mem .role{font-size:13px}.mem p{font-size:13.5px}}
 </style>
@@ -334,12 +338,12 @@ const M=[
  ["Dr. Naveen Sharma","Chief Physician (B.A.M.S.)","Specialized panchkarma treatment, cancer care, auto immune disorders, lifestyle related disorders & dietary consultation.","member3.jpg"],
  ["Dr. Anuj Guleria","Ksharsutra Specialist (B.A.M.S)","Pioneered Ksharsutra Specialist since 5 years , performed multiple ksharsutra","member4.jpg"],
  ["Dr. Suchita Gupta","Pathologist","Experienced Pathologist with 8 Years. Came with renowned Olive Pathology.","member5.jpg"],
- ["Dr. _______","Physiotherapist","","member6.jpg"]
+ ["This could be YOU","Physiotherapist","We are looking for a physiotherapist to join our team at Swastik Health & Wellness Clinic.",null]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 $('tgrid').innerHTML=T.map(([l,t,li])=>`<article class="tcard"><div class="top"><div class="l">${l}</div><h3>${esc(t)}</h3></div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
-$('mgrid').innerHTML=M.map(([n,r,d,img])=>`<article class="mem"><div class="ph"><img src="https://www.swastikwellness.com/img/${img}" alt="${esc(n)}" ></div><h3>${esc(n)}</h3><div class="role">${esc(r)}</div>${d?`<p>${esc(d)}</p>`:''}</article>`).join('');
+$('mgrid').innerHTML=M.map(([n,r,d,img])=>`<article class="mem">${img?`<div class="ph"><img src="https://www.swastikwellness.com/img/${img}" alt="${esc(n)}" ></div>`:`<div class="ph join"><div class="you"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>+</span></div></div>`}<h3>${esc(n)}</h3><div class="role">${esc(r)}</div>${d?`<p>${esc(d)}</p>`:''}${img?'':`<a class="btn acc join-btn" href="mailto:swastikhealthclinic@gmail.com?subject=${encodeURIComponent('Application - Physiotherapist')}">JOIN OUR TEAM</a>`}</article>`).join('');
 $('e-dept').innerHTML='<option value="">Select</option>'+T.map(t=>`<option>${esc(t[1])}</option>`).join('')+'<option>PHYSIOTHERAPY DEPARTMENT</option><option>PANCHKARMA DEPARTMENT</option>';
 const nav=$('nav'),mb=$('menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
