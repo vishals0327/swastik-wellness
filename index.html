@@ -141,6 +141,7 @@ nav a.btn{margin-left:8px;color:#fff;background:var(--blue)}
 
 <style>
 .treat{background:var(--soft);padding-top:clamp(48px,6vw,72px)}
+.thead{text-align:center;margin-bottom:40px}.thead p{color:var(--mute);font-size:18px;margin:12px auto 0;max-width:620px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 16px;transition:transform .2s,box-shadow .2s}
 .tcard:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px #0b4f8a66}
@@ -154,7 +155,9 @@ nav a.btn{margin-left:8px;color:#fff;background:var(--blue)}
 .tcard li::before{content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;border-radius:50%;border:2px solid var(--acc)}
 </style>
 <section class="treat" id="treatments">
-  <div class="wrap"><div class="tgrid" id="tgrid"></div></div>
+  <div class="wrap">
+    <div class="thead"><h2>OUR SPECIALITIES</h2><p>Complete care for every stage of life — where Modern medicine and Ayurveda work together.</p></div>
+    <div class="tgrid" id="tgrid"></div></div>
 </section>
 
 <style>
@@ -209,6 +212,64 @@ nav a.btn{margin-left:8px;color:#fff;background:var(--blue)}
     <h2>OUR TEAM</h2>
     <p class="sub">Together, we are working toward a Healthier community.</p>
     <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<style>
+.reviews{background:var(--soft)}
+.reviews .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px}
+.reviews .sub{color:var(--mute);font-size:18px;margin:10px 0 0}
+.score{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 22px}
+.score b{font:800 44px/1 "Plus Jakarta Sans",sans-serif;color:var(--blue)}
+.score .st{font-size:22px}
+.score small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.st{color:#f5a623;letter-spacing:2px}.st i{font-style:normal;color:#cfd8e0}
+.rtrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.rv{scroll-snap-align:start;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.rvh{display:flex;justify-content:space-between;align-items:center}
+.rvh .st{font-size:18px}
+.rvh .g{font:700 12px Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.rv p{margin:0;flex:1;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.rv p::before{content:"“";font:800 34px/0 Georgia,serif;color:var(--acc);vertical-align:-12px;margin-right:4px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;color:#fff;display:grid;place-items:center;font:800 17px "Plus Jakarta Sans",sans-serif;flex:none}
+.rnav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--blue);color:var(--blue)}
+.rbtns{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
+@media(max-width:980px){.rtrack{grid-auto-columns:calc((100% - 20px)/2)}}
+@media(max-width:600px){.rtrack{grid-auto-columns:86%}.rbtns{width:100%}.rbtns .btn{flex:1 1 200px}}
+</style>
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>WHAT OUR PATIENTS SAY</h2>
+        <p class="sub">Real reviews from our patients on Google.</p>
+      </div>
+      <div class="score"><b>4.7</b><div><span class="st" aria-label="4.7 out of 5 stars">★★★★★</span><small>Google rating · 21 reviews</small></div></div>
+    </div>
+    <div class="rtrack" id="rtrack" tabindex="0" aria-label="Patient reviews">
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>The staff is extremely friendly and polite. Cost effective treatment and clean environment.</p><div class="who"><span class="av" style="background:#0b4f8a">M</span><b>Melissa Moyo</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>The doctors are very nice and well experienced. You get the right treatment for your health problems and with in the budget. !!!HIGHLY RECOMMENDED!!!</p><div class="who"><span class="av" style="background:#0e9aa7">R</span><b>Rajni Rajput</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Well experienced Dr. And polite nature.. staff are also good.....near by good facility and cost effective treatment ....👍🏼👍🏼👍🏼</p><div class="who"><span class="av" style="background:#22a35a">A</span><b>Akanshi Chaudhary</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Very helpful and kind doctor...Treated my dengue.....clean and hygienic place</p><div class="who"><span class="av" style="background:#7b3fb5">A</span><b>Ankita</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Excellent reception,hospitality and care</p><div class="who"><span class="av" style="background:#e0435a">A</span><b>Abdagha Lords209</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Wonderful experience.. well trained staff...I would recommend this place for your problems.</p><div class="who"><span class="av" style="background:#f28c1b">B</span><b>bhupinder kaur</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Very experienced nd nice doctor in Kharar</p><div class="who"><span class="av" style="background:#0b4f8a">R</span><b>Rajiv Saini</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Life savior doctor.....best treatment and cost effective</p><div class="who"><span class="av" style="background:#0e9aa7">V</span><b>vikas patidar</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="5 out of 5 stars">★★★★★<i></i></span><span class="g">Google</span></div><p>Very helpful and good Doctor 🙂</p><div class="who"><span class="av" style="background:#22a35a">R</span><b>Rachna Sidhu</b></div></article>
+<article class="rv"><div class="rvh"><span class="st" aria-label="4 out of 5 stars">★★★★<i>★</i></span><span class="g">Google</span></div><p>Nice ambience and good clinic</p><div class="who"><span class="av" style="background:#7b3fb5">P</span><b>PS</b></div></article>
+    </div>
+    <div class="rnav">
+      <div class="arrows"><button type="button" id="rprev" aria-label="Previous reviews">←</button><button type="button" id="rnext" aria-label="Next reviews">→</button></div>
+      <div class="rbtns">
+        <a class="btn ghost" href="https://www.google.com/maps/place/Swastik+Health+%26+Wellness+Clinic/@30.7601132,76.6429348,17z/data=!4m8!3m7!1s0x390ffbb0461ac77f:0xf9f45f19ea994de3!8m2!3d30.7601132!4d76.6429348!9m1!1b1" target="_blank" rel="noopener">READ ALL REVIEWS ON GOOGLE</a>
+        <a class="btn acc" href="https://www.google.com/search?q=Swastik+Health+%26+Wellness+Clinic+Kharar#lrd=0x390ffbb0461ac77f:0xf9f45f19ea994de3,3,,,," target="_blank" rel="noopener">★ WRITE A REVIEW</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -357,6 +418,9 @@ const $=id=>document.getElementById(id);
 $('tgrid').innerHTML=T.map(([l,t,li])=>`<article class="tcard"><div class="top"><div class="l">${l}</div><h3>${esc(t)}</h3></div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 $('mgrid').innerHTML=M.map(([n,r,d,img])=>`<article class="mem">${img?`<div class="ph"><img src="https://www.swastikwellness.com/img/${img}" alt="${esc(n)}" ></div>`:`<div class="ph join"><div class="you"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>+</span></div></div>`}<h3>${esc(n)}</h3><div class="role">${esc(r)}</div>${d?`<p>${esc(d)}</p>`:''}${img?'':`<a class="btn acc join-btn" href="mailto:swastikhealthclinic@gmail.com?subject=${encodeURIComponent('Application - Physiotherapist')}">JOIN OUR TEAM</a>`}</article>`).join('');
 $('e-dept').innerHTML='<option value="">Select</option>'+T.map(t=>`<option>${esc(t[1])}</option>`).join('')+'<option>PHYSIOTHERAPY DEPARTMENT</option><option>PANCHKARMA DEPARTMENT</option>';
+const rt=$('rtrack'),step=d=>rt.scrollBy({left:d*(rt.querySelector('.rv').offsetWidth+20),behavior:'smooth'});
+$('rprev').addEventListener('click',()=>step(-1));$('rnext').addEventListener('click',()=>step(1));
+rt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 const nav=$('nav'),mb=$('menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
